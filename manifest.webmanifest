@@ -1,0 +1,19 @@
+{
+  "name": "Solara — Golden Sun Style JRPG Engine",
+  "short_name": "Solara",
+  "description": "A small, powerful browser JRPG engine: tile maps, dialogue, and turn-based battles with Psynergy, Djinn and Summons.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#080b14",
+  "theme_color": "#141a36",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "solara-jrpg-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A small, powerful browser JRPG engine in the style of Golden Sun.",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
