@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Solara — Golden Sun Style JRPG Engine</title>
+  <meta name="description" content="A small, powerful browser JRPG engine: tile maps, dialogue, and turn-based battles with Psynergy, Djinn and Summons.">
+  <meta name="theme-color" content="#141a36">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg">
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; height: 100%; overflow: hidden; background: #080b14;
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+      touch-action: none; -webkit-user-select: none; user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #shell {
+      position: relative; width: 100vw; height: 100dvh;
+      display: grid; place-items: center; overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, #151b34 0%, #080b14 72%);
+    }
+    #stage { width: min(100vw, 150dvh); aspect-ratio: 3 / 2; }
+    #screen {
+      width: 100%; height: 100%; display: block; background: #0b1022;
+      image-rendering: pixelated; border-radius: 6px;
+      box-shadow: 0 0 0 2px #3a3153, 0 18px 50px rgba(0, 0, 0, 0.65);
+      outline: none;
+    }
+    #touch { position: absolute; inset: 0; display: none; pointer-events: none; z-index: 5; }
+    @media (hover: none), (pointer: coarse), (max-width: 720px) {
+      #touch { display: block; }
+    }
+    .btn {
+      pointer-events: auto; padding: 0; margin: 0;
+      background: rgba(20, 26, 47, 0.58);
+      border: 2px solid rgba(233, 216, 166, 0.78);
+      color: #f6f0df; font: 700 15px "Trebuchet MS", sans-serif;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+      touch-action: none; cursor: pointer;
+    }
+    .btn.active { background: rgba(233, 216, 166, 0.38); }
+    .dpad {
+      position: absolute; left: 14px; bottom: max(14px, env(safe-area-inset-bottom));
+      width: 144px; height: 144px;
+      display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 48px);
+    }
+    .dpad .btn { border-radius: 12px; }
+    .dpad [data-action="up"] { grid-area: 1 / 2; }
+    .dpad [data-action="left"] { grid-area: 2 / 1; }
+    .dpad [data-action="right"] { grid-area: 2 / 3; }
+    .dpad [data-action="down"] { grid-area: 3 / 2; }
+    .ab {
+      position: absolute; right: 16px; bottom: max(22px, env(safe-area-inset-bottom));
+      display: flex; gap: 14px; align-items: flex-end;
+    }
+    .round { width: 58px; height: 58px; border-radius: 50%; }
+    .round.primary { width: 68px; height: 68px; }
+  </style>
+</head>
+<body>
+  <div id="shell">
+    <div id="stage">
+      <canvas id="screen" width="480" height="320" aria-label="Solara game screen"></canvas>
+    </div>
+    <div id="touch">
+      <div class="dpad">
+        <button class="btn" data-action="up" aria-label="Up">▲</button>
+        <button class="btn" data-action="left" aria-label="Left">◀</button>
+        <button class="btn" data-action="right" aria-label="Right">▶</button>
+        <button class="btn" data-action="down" aria-label="Down">▼</button>
+      </div>
+      <div class="ab">
+        <button class="btn round" data-action="cancel" aria-label="Cancel">B</button>
+        <button class="btn round primary" data-action="confirm" aria-label="Confirm">A</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="src/game/main.js"></script>
+</body>
+</html>
